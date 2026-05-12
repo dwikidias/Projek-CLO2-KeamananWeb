@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Jika akses ke login_aman.php tapi HTTPS MATI, maka TOLAK (Forbidden)
+RewriteCond %{HTTPS} off
+RewriteRule ^login_aman\.php$ - [F]
+
+# Jika akses ke login_rentan.php tapi HTTPS NYALA, maka TOLAK (Optional, agar konsisten)
+RewriteCond %{HTTPS} on
+RewriteRule ^login_rentan\.php$ - [F]
